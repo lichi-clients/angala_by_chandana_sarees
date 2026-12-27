@@ -1,0 +1,46 @@
+<%- include('../partials/head', { metaDesc: 'The story of Angala by Chandana — handpicked sarees named after the Kannada courtyard where every celebration begins.' }) %>
+<%- include('../partials/header') %>
+<section class="page-hero"><div class="container"><div class="crumbs"><a href="/">Home</a> / Our Story</div><h1>Our Story</h1><p><%= s.tagline %></p></div></section>
+<section class="section">
+  <div class="container founder">
+    <div class="founder-media reveal">
+      <div class="arch-frame"><img src="<%= photos[2] ? photos[2].file : '/media/photos/chandana-lavender-silk.jpg' %>" alt="<%= s.owner_name %> at the Angala studio" loading="lazy"></div>
+      <% if (photos[3]) { %><div class="arch-frame small"><img src="<%= photos[3].file %>" alt="<%= photos[3].title %>" loading="lazy"></div><% } %>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">ಅಂಗಳ · Angala</div>
+      <h2><%= s.about_title %></h2>
+      <% nl2br(s.about_text).forEach(p => { %><p><%= p %></p><% }) %>
+      <ul class="ticks">
+        <li>Every saree handpicked by <%= s.owner_name %></li><li>Shown on camera before you buy</li>
+        <li>Silks, handlooms, cottons &amp; designer wear</li><li>Honest prices, delivered to your door</li>
+      </ul>
+      <div class="actions-row"><a href="/shop" class="btn btn-wine"><%- icon('bag') %> Shop the collection</a><a href="/edits" class="link-arrow">Watch the edits</a></div>
+    </div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="container">
+    <div class="section-head reveal center" style="justify-content:center;text-align:center"><div><div class="eyebrow">Why shop with us</div><h2>The Angala promise</h2></div></div>
+    <div class="steps">
+      <div class="step reveal"><h3>Chosen in person</h3><p>Chandana selects every saree herself, for its weave, colour and finish.</p></div>
+      <div class="step reveal"><h3>Seen before you buy</h3><p>Our reels show each saree unfolded and draped, so there are no surprises.</p></div>
+      <div class="step reveal"><h3>Personal help</h3><p>Not sure? WhatsApp us for extra photos, a video or styling advice.</p></div>
+      <div class="step reveal"><h3>Packed with care</h3><p>Every order is checked, folded and packed by hand before it ships.</p></div>
+    </div>
+  </div>
+</section>
+<% if (reviews.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="eyebrow">Kind words</div><h2>From our customers</h2></div><a class="link-arrow" href="/#reviews">More reviews</a></div>
+    <div class="rev-track">
+      <% reviews.forEach(r => { %>
+      <figure class="rev" style="margin:0"><div class="stars"><%= '★'.repeat(Math.max(1, Math.min(5, r.rating))) %></div><q><%= r.text %></q>
+        <figcaption class="who"><span class="av"><%= initial(r.name) %></span><div><%= r.name %><small>Customer</small></div></figcaption></figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+<%- include('../partials/footer') %>

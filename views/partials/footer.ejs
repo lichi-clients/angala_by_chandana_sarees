@@ -1,0 +1,42 @@
+<div class="kolam-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="foot-logo" aria-label="<%= s.business_name %> home"><img src="/img/logo-gold.png" alt="<%= s.business_name %>" width="190" height="151" loading="lazy"></a>
+        <p>Handpicked silk, handloom, cotton and designer sarees, personally chosen by <%= s.owner_name || 'our founder' %>. Delivered across India.</p>
+        <div class="socials">
+          <% if (s.instagram) { %><a href="<%= s.instagram %>" target="_blank" rel="noopener"><%- icon('instagram') %> Instagram</a><% } %>
+          <% if (s.facebook) { %><a href="<%= s.facebook %>" target="_blank" rel="noopener"><%- icon('link') %> Facebook</a><% } %>
+          <% if (s.youtube) { %><a href="<%= s.youtube %>" target="_blank" rel="noopener"><%- icon('youtube') %> YouTube</a><% } %>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="/shop">All Sarees</a></li><li><a href="/shop?only=new">New Arrivals</a></li><% navCats.forEach(c => { %><li><a href="/shop?c=<%= c.slug %>"><%= c.name.replace(/ Sarees$/, '') %></a></li><% }) %></ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="/edits">Saree Edits</a></li><li><a href="/about">Our Story</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/offers">Offers</a></li><li><a href="/account/orders">My Orders</a></li><li><a href="/contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href="<%= wa('Hi ' + s.business_name + '!') %>" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <% if (s.phone) { %><li><a href="tel:<%= s.phone.replace(/[^\d+]/g, '') %>"><%= s.phone %></a></li><% } %>
+          <% if (s.email) { %><li><a href="mailto:<%= s.email %>"><%= s.email %></a></li><% } %>
+          <% if (s.address) { %><li><% if (mapsUrl) { %><a href="<%= mapsUrl %>" target="_blank" rel="noopener"><%= s.address %></a><% } else { %><%= s.address %><% } %></li><% } %>
+          <% nl2br(s.hours).forEach(h => { %><li><%= h %></li><% }) %>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <%= year %> <%= s.business_name %>. All rights reserved.</span>
+      <span>Website by Lichi Digital</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="<%= wa('Hi ' + s.business_name + ', I would like to know more about your sarees.') %>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><%- icon('whatsapp') %></a>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<%- include('../partials/head', { metaDesc: ed.summary, ogImage: ed.poster }) %>
+<%- include('../partials/header') %>
+<section class="page-hero"><div class="container"><div class="crumbs"><a href="/">Home</a> / <a href="/edits">Saree Edits</a> / <%= ed.title %></div><h1><%= ed.title %></h1><p><%= ed.summary %></p></div></section>
+<section class="section">
+  <div class="container detail">
+    <div class="detail-media single">
+      <% if (ed.video) { %><video src="<%= ed.video %>" poster="<%= ed.poster %>" controls playsinline preload="metadata"></video>
+      <% } else if (ed.poster) { %><img src="<%= ed.poster %>" alt="<%= ed.title %>"><% } %>
+    </div>
+    <div>
+      <div class="eyebrow">Saree edit</div>
+      <h2><%= ed.title %></h2>
+      <% nl2br(ed.description).forEach(p => { %><p><%= p %></p><% }) %>
+      <ul class="info-list">
+        <li><b>Presented by</b> <%= s.owner_name %>, founder of <%= s.business_name %></li>
+        <li><b>Like a saree?</b> Send us a screenshot from the video on WhatsApp and we will tell you the price and availability</li>
+        <li><b>Delivery</b> <%= s.shop_delivery_text %></li>
+      </ul>
+      <div class="actions">
+        <a href="<%= ed.shop_link || '/shop' %>" class="btn btn-wine"><%- icon('bag') %> Shop this edit</a>
+        <a href="<%= wa('Hi! I saw the "' + ed.title + '" video on your website and I like one of the sarees.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<% if (picks.length) { %>
+<section class="section tint">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Shop the look</div><h2>Sarees you may like</h2></div><a class="link-arrow" href="<%= ed.shop_link || '/shop' %>">See more</a></div>
+    <div class="shop-grid four"><% picks.forEach(p => { %><%- include('../partials/shop-card', { p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+<% if (others.length) { %>
+<section class="section dark kolam-bg">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Keep watching</div><h2>More saree edits</h2></div></div>
+    <div class="svc-grid">
+      <% others.slice(0, 3).forEach((o) => { %>
+      <article class="svc-card">
+        <% if (o.video) { %><video data-autoplay data-src="<%= o.video %>" poster="<%= o.poster %>" muted loop playsinline preload="none"></video><% } else if (o.poster) { %><img class="poster" src="<%= o.poster %>" alt=""><% } %>
+        <div class="body"><h3><a href="/edits/<%= o.slug %>"><%= o.title %></a></h3><p><%= o.summary %></p><a class="more" href="/edits/<%= o.slug %>">Watch &amp; shop →</a></div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+<%- include('../partials/footer') %>

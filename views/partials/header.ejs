@@ -1,0 +1,35 @@
+<% const overHero = typeof hero !== 'undefined' && hero; %>
+<% if (s.announcement) { %><div class="announce"><span class="kolam-dot" aria-hidden="true"></span><%= s.announcement %> &nbsp;·&nbsp; <a href="/shop" style="text-decoration:underline">Shop now</a></div><% } %>
+<header class="site-header<%= overHero ? ' over-hero' : '' %>">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label="<%= s.business_name %> home">
+      <img class="mark on-dark" src="/img/logo-mark.png" alt="" width="46" height="47">
+      <img class="mark on-light" src="/img/logo-mark-dark.png" alt="" width="46" height="47">
+      <span class="words"><span class="b1">Angala</span><span class="b2">by Chandana</span></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a></li>
+      <li><a href="/shop" class="<%= path.startsWith('/shop') ? 'active' : '' %>">Shop ▾</a>
+        <ul class="drop">
+          <li><a href="/shop">All sarees</a></li>
+          <li><a href="/shop?only=new">New arrivals</a></li>
+          <% navCats.forEach(c => { %><li><a href="/shop?c=<%= c.slug %>"><%= c.name %></a></li><% }) %>
+        </ul>
+      </li>
+      <li><a href="/edits" class="<%= path.startsWith('/edits') ? 'active' : '' %>">Saree Edits ▾</a>
+        <ul class="drop"><% navEdits.forEach(n => { %><li><a href="/edits/<%= n.slug %>"><%= n.title %></a></li><% }) %></ul>
+      </li>
+      <li><a href="/about" class="<%= path === '/about' ? 'active' : '' %>">Our Story</a></li>
+      <li><a href="/gallery" class="<%= path === '/gallery' ? 'active' : '' %>">Gallery</a></li>
+      <li><a href="/offers" class="<%= path === '/offers' ? 'active' : '' %>">Offers</a></li>
+      <li><a href="/contact" class="<%= path === '/contact' ? 'active' : '' %>">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/shop" class="icon-btn" aria-label="Search sarees" title="Search sarees"><%- icon('search') %></a>
+      <a href="<%= customer ? '/account' : '/account/login' %>" class="icon-btn" aria-label="<%= customer ? 'My account' : 'Sign in' %>" title="<%= customer ? 'My account' : 'Sign in' %>"><%- icon('user') %></a>
+      <a href="/cart" class="icon-btn" aria-label="Shopping bag, <%= cartCount %> item<%= cartCount === 1 ? '' : 's' %>" title="Shopping bag"><%- icon('bag') %><% if (cartCount) { %><span class="count"><%= cartCount %></span><% } %></a>
+      <a href="/shop" class="btn btn-gold">Shop Sarees</a>
+      <button class="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
